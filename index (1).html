@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض عرفات — عهد وميثاق | Arafah Exhibition</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8890A;--gold2:#E8A820;--gold3:#FFD060;--goldx:#FFF0A0;
+  --cream:#FFF8E8;--bg:#0a0704;--dim:rgba(255,248,232,.55);--dim2:rgba(255,248,232,.32);
+  --bdr:rgba(200,137,10,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:'Cairo',sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden}
+
+/* stars */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:white;animation:tw var(--d) ease-in-out var(--dl) infinite}
+@keyframes tw{0%,100%{opacity:var(--a)}50%{opacity:var(--b)}}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(200,137,10,.1),transparent 65%),
+             radial-gradient(ellipse 50% 30% at 50% 105%,rgba(200,137,10,.07),transparent 65%)}
+
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px 80px}
+
+/* ══ LANG SCREEN ══ */
+#langScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;padding:40px 18px;position:relative;z-index:1}
+
+.lang-kaaba{font-size:60px;display:block;margin-bottom:20px;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.lang-ar-title{font-family:'Amiri',serif;font-size:28px;color:var(--gold3);text-align:center;
+  text-shadow:0 0 40px rgba(200,137,10,.4);margin-bottom:4px}
+.lang-en-title{font-family:'Amiri',serif;font-size:17px;color:var(--gold2);text-align:center;margin-bottom:4px}
+.lang-sub{font-size:12px;color:var(--dim2);text-align:center;margin-bottom:6px}
+.lang-rule{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto 28px}
+.lang-prompt{font-size:12px;color:var(--dim2);text-align:center;margin-bottom:20px;letter-spacing:1px}
+
+.lang-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}
+
+.lang-btn{display:flex;align-items:center;gap:16px;padding:17px 20px;border-radius:14px;
+  cursor:pointer;background:rgba(255,255,255,.04);border:1px solid var(--bdr);
+  transition:all .25s;font-family:'Cairo',sans-serif;width:100%}
+.lang-btn:hover{background:rgba(200,137,10,.14);border-color:var(--gold);
+  transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,137,10,.18)}
+.lang-btn .lbflag{font-size:34px;flex-shrink:0}
+.lang-btn .lbinfo{flex:1}
+.lang-btn .lbname{font-size:16px;font-weight:700;color:var(--gold3);display:block}
+.lang-btn .lbsub{font-size:11px;color:var(--dim);display:block;margin-top:2px}
+.lang-btn .lbarrow{font-size:18px;color:rgba(200,137,10,.4);flex-shrink:0}
+.lang-btn:hover .lbarrow{color:var(--gold2)}
+
+/* RTL arrow for Arabic */
+.lang-btn.ltr{text-align:left;direction:ltr}
+
+.lang-footer{margin-top:36px;text-align:center;font-size:10px;color:rgba(200,137,10,.3);letter-spacing:2px}
+
+/* ══ MAIN SCREEN ══ */
+#mainScreen{display:none}
+
+/* topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0 22px;border-bottom:1px solid rgba(200,137,10,.12);margin-bottom:28px}
+.topbar .site-name{font-family:'Amiri',serif;font-size:17px;color:var(--gold2);line-height:1.4}
+.topbar .site-name span{font-size:12px;color:var(--dim2);display:block}
+.back-lang-btn{padding:7px 14px;border-radius:20px;border:1px solid var(--bdr);
+  background:rgba(200,137,10,.08);color:var(--gold2);font-size:11px;cursor:pointer;
+  font-family:'Cairo',sans-serif;transition:all .2s;white-space:nowrap}
+.back-lang-btn:hover{background:rgba(200,137,10,.18);border-color:var(--gold)}
+
+/* section */
+.sec-hdr{text-align:center;margin-bottom:22px}
+.sec-badge{font-size:10px;letter-spacing:3px;color:rgba(200,137,10,.5);
+  text-transform:uppercase;margin-bottom:6px;display:block}
+.sec-title{font-family:'Amiri',serif;font-size:22px;color:var(--gold3)}
+.sec-rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto}
+.sec-sub{font-size:12px;color:var(--dim2)}
+
+/* ── BANNERS SCROLL ── */
+.banners-wrap{margin-bottom:4px}
+.banners-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.banners-scroll::-webkit-scrollbar{height:3px}
+.banners-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:2px}
+.banners-scroll::-webkit-scrollbar-thumb{background:rgba(200,137,10,.4);border-radius:2px}
+
+.bc{min-width:228px;max-width:228px;border-radius:12px;
+  background:linear-gradient(160deg,#1e1208,#130c05);
+  border:1px solid rgba(200,137,10,.3);padding:18px 15px;
+  scroll-snap-align:start;flex-shrink:0;position:relative;overflow:hidden}
+.bc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--goldx),var(--gold),transparent)}
+.bc .bcn{font-size:10px;color:rgba(200,137,10,.5);letter-spacing:1.5px;margin-bottom:8px}
+.bc .bci{font-size:26px;margin-bottom:8px;display:block}
+.bc .bct{font-family:'Amiri',serif;font-size:15px;color:var(--gold3);margin-bottom:8px;line-height:1.5}
+.bc .bcb{font-size:11px;color:var(--dim);line-height:1.75}
+.bc .bcb .aya{font-family:'Amiri',serif;font-size:13px;color:var(--goldx);display:block;margin:6px 0;line-height:1.9}
+.bc .bcb .hq{font-family:'Amiri',serif;font-size:10.5px;color:var(--cream);font-style:italic;
+  background:rgba(200,137,10,.08);border-right:2px solid var(--gold);
+  padding:8px 10px;border-radius:0 6px 6px 0;margin-top:8px;display:block;line-height:1.9}
+.ltr .bc .bcb .hq{border-right:none;border-left:2px solid var(--gold);border-radius:6px 0 0 6px}
+.bc .bcb .hq .key{color:var(--gold3)}
+.bc-bala{font-family:'Amiri',serif;font-size:42px;color:var(--gold3);text-align:center;
+  display:block;margin:8px 0;text-shadow:0 0 25px rgba(200,137,10,.7);
+  animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,100%{text-shadow:0 0 25px rgba(200,137,10,.7)}
+  50%{text-shadow:0 0 45px rgba(200,137,10,1),0 0 70px rgba(200,137,10,.4)}}
+.bc-dua{font-family:'Amiri',serif;font-size:10px;color:var(--dim);
+  text-align:center;line-height:1.9;font-style:italic;margin-top:8px;display:block}
+
+/* dots */
+.bdots{display:flex;justify-content:center;gap:8px;margin-top:12px;margin-bottom:32px}
+.bdot{width:8px;height:8px;border-radius:50%;background:rgba(200,137,10,.2);cursor:pointer;transition:all .22s}
+.bdot.active{background:var(--gold);width:22px;border-radius:4px}
+
+/* ── STORY ── */
+.story-block{margin-top:36px}
+.sc{background:rgba(255,255,255,.03);border:1px solid rgba(200,137,10,.18);
+  border-radius:12px;padding:18px 16px;margin-bottom:12px;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sc-row{display:flex;gap:12px;align-items:flex-start}
+.sc-num{width:32px;height:32px;flex-shrink:0;border-radius:50%;
+  background:radial-gradient(circle,var(--gold2),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri',serif;font-size:13px;font-weight:700;color:#0a0400;
+  box-shadow:0 0 12px rgba(200,137,10,.4)}
+.sc-body h4{font-size:12px;color:var(--gold2);font-weight:700;margin-bottom:5px}
+.sc-body p{font-size:12px;color:var(--dim);line-height:1.75}
+.sc-aya{font-family:'Amiri',serif;font-size:14px;color:var(--gold3);display:block;margin:6px 0;line-height:1.9}
+
+.hbox-full{background:linear-gradient(135deg,rgba(200,137,10,.12),rgba(200,137,10,.04));
+  border:1px solid rgba(200,137,10,.38);border-radius:12px;padding:18px 16px;margin-bottom:12px}
+.hbox-full .hfl{font-size:10px;color:rgba(200,137,10,.6);letter-spacing:1.5px;
+  margin-bottom:10px;display:block;text-align:center}
+.hbox-full .hft{font-family:'Amiri',serif;font-size:13px;color:var(--cream);
+  line-height:2.1;text-align:center}
+.hbox-full .hft .key{color:var(--gold3);font-size:14px}
+.hbox-full .hfs{font-size:9px;color:rgba(200,137,10,.45);margin-top:10px;display:block;text-align:center}
+
+.qbox-full{background:linear-gradient(135deg,rgba(200,137,10,.12),rgba(200,137,10,.04));
+  border:1px solid rgba(200,137,10,.4);border-radius:12px;padding:18px 16px;
+  margin-bottom:12px;text-align:center}
+.qbox-full .qfl{font-size:9px;color:rgba(200,137,10,.55);letter-spacing:2px;
+  margin-bottom:10px;display:block}
+.qbox-full .qft{font-family:'Amiri',serif;font-size:15px;color:var(--cream);
+  line-height:2.3;direction:rtl}
+.qbox-full .qft .bala{color:var(--gold3);font-size:17px;font-weight:700}
+.qbox-full .qfr{font-size:10px;color:rgba(200,137,10,.5);margin-top:10px;display:block}
+
+.renewal{background:linear-gradient(135deg,rgba(200,137,10,.15),rgba(200,137,10,.04));
+  border:1px solid rgba(200,137,10,.4);border-radius:14px;
+  padding:22px 18px;margin:28px 0;text-align:center}
+.renewal .rl{font-size:9px;letter-spacing:2px;color:rgba(200,137,10,.5);margin-bottom:8px;display:block}
+.renewal .rs{font-size:13px;color:var(--cream);line-height:1.9;margin-bottom:16px}
+.renewal .rs .hl{color:var(--gold3);font-style:italic}
+.renewal .rb{font-family:'Amiri',serif;font-size:52px;color:var(--gold3);display:block;
+  text-shadow:0 0 30px rgba(200,137,10,.7);animation:shine 3.5s ease-in-out infinite;margin:4px 0}
+.renewal .rsub{font-family:'Amiri',serif;font-size:13px;color:var(--dim);margin-top:6px}
+
+/* ── VIDEOS ── */
+.video-block{margin-bottom:20px}
+.vid-label{font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:10px;
+  font-weight:700;display:flex;align-items:center;gap:8px}
+.vid-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,137,10,.3),transparent)}
+.vid-frame{border-radius:12px 12px 0 0;overflow:hidden;
+  border:1px solid rgba(200,137,10,.25);border-bottom:none}
+.vid-frame iframe{width:100%;height:210px;display:block;border:none}
+.vid-cap{background:rgba(255,255,255,.03);border:1px solid rgba(200,137,10,.2);
+  border-top:none;border-radius:0 0 12px 12px;padding:12px 14px}
+.vid-cap p{font-size:11px;color:var(--dim);line-height:1.75}
+
+/* placeholder video */
+.vid-placeholder{background:linear-gradient(145deg,#1a1208,#0f0904);
+  border:1px dashed rgba(200,137,10,.3);border-radius:12px 12px 0 0;
+  height:180px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;border-bottom:none}
+.vid-placeholder .vpi{font-size:32px}
+.vid-placeholder p{font-size:12px;color:rgba(200,137,10,.5);text-align:center;line-height:1.7}
+.vid-placeholder input{width:85%;padding:8px 12px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(200,137,10,.3);border-radius:8px;
+  color:var(--cream);font-family:'Cairo',sans-serif;font-size:11px;outline:none;text-align:center}
+.vid-placeholder input::placeholder{color:rgba(200,137,10,.3)}
+.vid-placeholder button{padding:7px 18px;background:var(--gold);border:none;border-radius:8px;
+  color:#0a0400;font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;cursor:pointer}
+
+/* footer */
+.site-footer{text-align:center;padding:24px 0 0;
+  border-top:1px solid rgba(200,137,10,.1);font-size:11px;color:var(--dim2);line-height:2.2}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="ambient"></div>
+
+<!-- ══════════════ LANGUAGE SCREEN ══════════════ -->
+<div id="langScreen">
+  <span class="lang-kaaba">🕋</span>
+  <div class="lang-ar-title">معرض عرفات</div>
+  <div class="lang-en-title">Arafah Exhibition</div>
+  <div class="lang-sub">عهد وميثاق · Covenant &amp; Pledge · عہد و میثاق</div>
+  <div class="lang-rule"></div>
+  <div class="lang-prompt">اختر لغتك · Choose your language · اپنی زبان منتخب کریں</div>
+
+  <div class="lang-btns">
+    <button class="lang-btn" onclick="setLang('ar')">
+      <span class="lbflag">🇸🇦</span>
+      <div class="lbinfo" style="text-align:right">
+        <span class="lbname">العربية</span>
+        <span class="lbsub">النسخة العربية الكاملة</span>
+      </div>
+      <span class="lbarrow">←</span>
+    </button>
+    <button class="lang-btn ltr" onclick="setLang('en')">
+      <span class="lbflag">🇬🇧</span>
+      <div class="lbinfo" style="text-align:left">
+        <span class="lbname">English</span>
+        <span class="lbsub">Full English version</span>
+      </div>
+      <span class="lbarrow">→</span>
+    </button>
+    <button class="lang-btn" onclick="setLang('ur')">
+      <span class="lbflag">🇵🇰</span>
+      <div class="lbinfo" style="text-align:right">
+        <span class="lbname">اردو</span>
+        <span class="lbsub">مکمل اردو نسخہ</span>
+      </div>
+      <span class="lbarrow">←</span>
+    </button>
+  </div>
+  <div class="lang-footer">١٤٤٧ هـ · 1447 AH</div>
+</div>
+
+<!-- ══════════════ MAIN SCREEN ══════════════ -->
+<div id="mainScreen">
+<div class="wrap">
+
+  <!-- topbar -->
+  <div class="topbar">
+    <div class="site-name" id="siteName">معرض عرفات<span>عهد وميثاق</span></div>
+    <button class="back-lang-btn" onclick="backToLang()" id="backBtn">🌐 لغة</button>
+  </div>
+
+  <!-- ═══ 1: BANNERS ═══ -->
+  <div class="sec-hdr">
+    <span class="sec-badge" id="s1badge">المعرض</span>
+    <div class="sec-title" id="s1title">البنرات الأربعة</div>
+    <div class="sec-rule"></div>
+    <div class="sec-sub" id="s1sub">مرِّر لتعيش التجربة كاملة ›</div>
+  </div>
+
+  <div class="banners-wrap">
+    <div class="banners-scroll" id="bscroll">
+
+      <!-- B1 -->
+      <div class="bc">
+        <div class="bcn" id="b1n">البنر الأول · The Hook</div>
+        <span class="bci">❓</span>
+        <div class="bct" id="b1t">لماذا قال رسول الله ﷺ : "الحجُّ عَرَفَة"؟</div>
+        <div class="bcb">
+          <span id="b1b">هل تعلم أنك وقفتَ في هذه البقعة التي أنتَ فيها الآن.. قبل أن تُخلق في هذه الدنيا بآلاف السنين؟</span>
+          <br><br>
+          <span style="font-size:10px;color:rgba(200,137,10,.5)" id="b1f">تابع السير لتعرف القصة والسر.. ▼</span>
+        </div>
+      </div>
+
+      <!-- B2 -->
+      <div class="bc">
+        <div class="bcn" id="b2n">البنر الثاني · The Proof</div>
+        <span class="bci">📖</span>
+        <div class="bct" id="b2t">الميثاق في عَرَفَة</div>
+        <div class="bcb">
+          <strong style="color:var(--gold2);font-size:11px" id="b2s1">① قبل الخلق</strong><br>
+          <span id="b2b1">الله أخرج كل ذرية آدم من صلبه في هذه البقعة تحديداً</span><br><br>
+          <strong style="color:var(--gold2);font-size:11px" id="b2s2">② سألهم جميعاً</strong>
+          <span class="aya">﴿أَلَسْتُ بِرَبِّكُمْ﴾</span>
+          <span id="b2b2">فأجابت كل روح : <em style="font-family:'Amiri',serif;font-size:14px;color:var(--goldx)">"بَلَىٰ شَهِدْنَا"</em></span>
+          <span class="hq" id="b2hq">"أخذَ اللَّهُ الميثاقَ من ظهرِ آدمَ <span class="key">بنَعمانَ — يعني عرفةَ</span>" — رواه أحمد</span>
+        </div>
+      </div>
+
+      <!-- B3 -->
+      <div class="bc">
+        <div class="bcn" id="b3n">البنر الثالث · The Connection</div>
+        <span class="bci">🗺️</span>
+        <div class="bct" id="b3t">وجاء القرآن مصدِّقاً..</div>
+        <div class="bcb">
+          <span class="aya">﴿وَإِذْ أَخَذَ رَبُّكَ مِن بَنِي آدَمَ مِن ظُهُورِهِمْ ذُرِّيَّتَهُمْ وَأَشْهَدَهُمْ عَلَىٰ أَنفُسِهِمْ أَلَسْتُ بِرَبِّكُمْ ۖ قَالُوا بَلَىٰ ۛ شَهِدْنَا﴾</span>
+          <small style="color:rgba(200,137,10,.45);font-size:9px">[الأعراف: ١٧٢]</small><br><br>
+          <span id="b3b">تخيّل.. لقد أجابت روحُك في هذا المكان تحديداً. واليوم أعادك الله لنفس الأرض لتجدد العهد.</span>
+        </div>
+      </div>
+
+      <!-- B4 -->
+      <div class="bc">
+        <div class="bcn" id="b4n">البنر الرابع · The Action</div>
+        <span class="bci">🤲</span>
+        <div class="bct" id="b4t">فجدِّد الميثاق الآن</div>
+        <div class="bcb">
+          <span class="bc-bala">بَلَىٰ</span>
+          <span style="font-family:'Amiri',serif;font-size:13px;color:var(--cream);display:block;text-align:center" id="b4sub">أنتَ ربِّي، وأنا عبدُك</span>
+          <span class="bc-dua" id="b4dua">لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ،<br>لَهُ المُلْكُ وَلَهُ الحَمْدُ،<br>وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</span>
+        </div>
+      </div>
+
+    </div><!-- /scroll -->
+    <div class="bdots">
+      <div class="bdot active" onclick="goBanner(0)"></div>
+      <div class="bdot" onclick="goBanner(1)"></div>
+      <div class="bdot" onclick="goBanner(2)"></div>
+      <div class="bdot" onclick="goBanner(3)"></div>
+    </div>
+  </div>
+
+  <!-- ═══ 2: STORY ═══ -->
+  <div class="story-block">
+    <div class="sec-hdr" style="margin-top:40px">
+      <span class="sec-badge" id="s2badge">الشرح</span>
+      <div class="sec-title" id="s2title">قصة الميثاق كاملة</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <!-- Hadith -->
+    <div class="hbox-full">
+      <span class="hfl" id="hfl">📖 قال رسول الله ﷺ</span>
+      <div class="hft" id="hft">"أخذَ اللَّهُ الميثاقَ من ظهرِ آدمَ <span class="key">بنَعمانَ — يعني عرفةَ —</span> فأخرجَ من صُلبِهِ كلَّ ذرِّيَّةٍ ذرَأَها، فنَثرَهُم بينَ يديهِ كالذَّرِّ، ثمَّ كلَّمَهُم قُبُلاً"</div>
+      <span class="hfs" id="hfs">رواه أحمد والنسائي — عن ابن عباس رضي الله عنه</span>
+    </div>
+
+    <!-- Steps -->
+    <div class="sc"><div class="sc-row"><div class="sc-num">١</div><div class="sc-body">
+      <h4 id="sc1h">قبل الخلق — في عرفة</h4>
+      <p id="sc1p">الله أخرج كل ذرية آدم من صلبه في بقعة نعمان — عرفة. كل إنسان سيجيء للدنيا كان هناك.</p>
+    </div></div></div>
+
+    <div class="sc"><div class="sc-row"><div class="sc-num">٢</div><div class="sc-body">
+      <h4 id="sc2h">السؤال الكبير</h4>
+      <span class="sc-aya">﴿أَلَسْتُ بِرَبِّكُمْ﴾</span>
+      <p id="sc2p">الله سألهم وجهاً لوجه — قُبُلاً — لا حجاب بينه وبينهم.</p>
+    </div></div></div>
+
+    <div class="sc"><div class="sc-row"><div class="sc-num">٣</div><div class="sc-body">
+      <h4 id="sc3h">الميثاق — الوعد الأزلي</h4>
+      <span class="sc-aya">﴿قَالُوا بَلَىٰ ۛ شَهِدْنَا﴾</span>
+      <p id="sc3p">أجابت كل روح بـ "بلى" — نعم أنتَ ربنا. وأشهدنا على أنفسنا. لن نقول يوم القيامة إننا لم نعلم.</p>
+    </div></div></div>
+
+    <div class="sc"><div class="sc-row"><div class="sc-num">٤</div><div class="sc-body">
+      <h4 id="sc4h">الحكمة — لئلا يكون للناس حجة</h4>
+      <p id="sc4p">الله أخذ الميثاق حجةً على الخلق — لا يقول أحد يوم القيامة إنه لم يعلم. فقد أجابوا جميعاً بملء إرادتهم.</p>
+    </div></div></div>
+
+    <!-- Quran -->
+    <div class="qbox-full">
+      <span class="qfl" id="qfl">﴿ الآية الكريمة — الأعراف : ١٧٢ ﴾</span>
+      <div class="qft" id="qft">وَإِذْ أَخَذَ رَبُّكَ مِن بَنِي آدَمَ مِن ظُهُورِهِمْ ذُرِّيَّتَهُمْ وَأَشْهَدَهُمْ عَلَىٰ أَنفُسِهِمْ أَلَسْتُ بِرَبِّكُمْ ۖ قَالُوا <span class="bala">بَلَىٰ ۛ شَهِدْنَا</span> أَن تَقُولُوا يَوْمَ الْقِيَامَةِ إِنَّا كُنَّا عَنْ هَٰذَا غَافِلِينَ</div>
+      <span class="qfr" id="qfr">[الأعراف: ١٧٢]</span>
+    </div>
+
+    <!-- Renewal -->
+    <div class="renewal">
+      <span class="rl" id="rl">📍 عرفة — نعمان — هنا والآن</span>
+      <div class="rs" id="rs">الوقوف بعرفات <span class="hl">ليس شعيرة فقط</span><br>هو تجديد للعهد الذي قطعتَه روحُك<br>قبل أن تُولد</div>
+      <span class="rb">بَلَىٰ</span>
+      <div class="rsub" id="rsub">أنتَ ربِّي، وأنا عبدُك، أشهدُ على نفسي</div>
+    </div>
+  </div>
+
+  <!-- ═══ 3: VIDEOS ═══ -->
+  <div class="sec-hdr" style="margin-top:40px">
+    <span class="sec-badge" id="s3badge">الفيديوهات</span>
+    <div class="sec-title" id="s3title">شرح الميثاق</div>
+    <div class="sec-rule"></div>
+  </div>
+
+  <!-- AR video — real -->
+  <div class="video-block" id="arVideoBlock">
+    <div class="vid-label" id="v1label">▶ شرح الحديث</div>
+    <div class="vid-frame">
+      <iframe src="https://www.youtube.com/embed/8QQ9DNjqZ8A?rel=0"
+        allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe>
+    </div>
+    <div class="vid-cap"><p id="v1cap">شرح حديث الميثاق — أخذ الله الميثاق من ظهر آدم بنعمان يعني عرفة</p></div>
+  </div>
+
+  <!-- EN/UR video — placeholder -->
+  <div class="video-block" id="placeholderVideoBlock" style="display:none">
+    <div class="vid-label" id="v2label">▶ Exhibition Video</div>
+    <div class="vid-placeholder" id="vidPlaceholder">
+      <span class="vpi">🎬</span>
+      <p id="vph">Video coming soon<br>Paste a YouTube link below to preview</p>
+      <input type="text" id="ytLinkInput" placeholder="https://www.youtube.com/watch?v=...">
+      <button onclick="loadPlaceholderVideo()" id="loadVidBtn">▶ Load Video</button>
+    </div>
+    <div class="vid-cap" style="border-radius:0 0 12px 12px;border:1px solid rgba(200,137,10,.2)">
+      <p id="v2cap">The eternal covenant — before you were born, your soul answered in this very place</p>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <p>🕋 معرض عرفات — عهد وميثاق</p>
+    <p>Arafah Exhibition — Covenant &amp; Pledge</p>
+    <p>١٤٤٧ هـ · 1447 AH</p>
+  </div>
+
+</div><!-- /wrap -->
+</div><!-- /mainScreen -->
+
+<script>
+// ── Stars ──
+const se=document.getElementById('stars');
+for(let i=0;i<70;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2+0.4;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--a:${(Math.random()*.1+.03).toFixed(2)};--b:${(Math.random()*.5+.3).toFixed(2)};--d:${(Math.random()*5+2).toFixed(1)}s;--dl:${(Math.random()*5).toFixed(1)}s`;
+  se.appendChild(s);
+}
+
+// ── Banner dots ──
+const bscroll=document.getElementById('bscroll');
+const bdots=document.querySelectorAll('.bdot');
+bscroll.addEventListener('scroll',()=>{
+  const i=Math.round(bscroll.scrollLeft/240);
+  bdots.forEach((d,j)=>d.classList.toggle('active',j===i));
+});
+function goBanner(i){bscroll.scrollTo({left:i*240,behavior:'smooth'})}
+
+// ── Content ──
+const C={
+  ar:{
+    dir:'rtl',siteName:'معرض عرفات<span>عهد وميثاق</span>',backBtn:'🌐 لغة',
+    s1badge:'المعرض',s1title:'البنرات الأربعة',s1sub:'مرِّر لتعيش التجربة كاملة ›',
+    s2badge:'الشرح',s2title:'قصة الميثاق كاملة',
+    s3badge:'الفيديوهات',s3title:'شرح الميثاق',
+    b1n:'البنر الأول · The Hook',b1t:'لماذا قال رسول الله ﷺ : "الحجُّ عَرَفَة"؟',
+    b1b:'هل تعلم أنك وقفتَ في هذه البقعة التي أنتَ فيها الآن.. قبل أن تُخلق في هذه الدنيا بآلاف السنين؟',
+    b1f:'تابع السير لتعرف القصة والسر.. ▼',
+    b2n:'البنر الثاني · The Proof',b2t:'الميثاق في عَرَفَة',
+    b2s1:'① قبل الخلق',b2b1:'الله أخرج كل ذرية آدم من صلبه في هذه البقعة تحديداً',
+    b2s2:'② سألهم جميعاً',b2b2:'فأجابت كل روح : "بَلَىٰ شَهِدْنَا"',
+    b2hq:'"أخذَ اللَّهُ الميثاقَ من ظهرِ آدمَ <span class="key">بنَعمانَ — يعني عرفةَ</span>" — رواه أحمد',
+    b3n:'البنر الثالث · The Connection',b3t:'وجاء القرآن مصدِّقاً..',
+    b3b:'تخيّل.. لقد أجابت روحُك في هذا المكان تحديداً. واليوم أعادك الله لنفس الأرض لتجدد العهد.',
+    b4n:'البنر الرابع · The Action',b4t:'فجدِّد الميثاق الآن',
+    b4sub:'أنتَ ربِّي، وأنا عبدُك',
+    b4dua:'لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ،<br>لَهُ المُلْكُ وَلَهُ الحَمْدُ،<br>وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+    hfl:'📖 قال رسول الله ﷺ',
+    hft:'"أخذَ اللَّهُ الميثاقَ من ظهرِ آدمَ <span class="key">بنَعمانَ — يعني عرفةَ —</span> فأخرجَ من صُلبِهِ كلَّ ذرِّيَّةٍ ذرَأَها، فنَثرَهُم بينَ يديهِ كالذَّرِّ، ثمَّ كلَّمَهُم قُبُلاً"',
+    hfs:'رواه أحمد والنسائي — عن ابن عباس رضي الله عنه',
+    sc1h:'قبل الخلق — في عرفة',sc1p:'الله أخرج كل ذرية آدم من صلبه في بقعة نعمان — عرفة. كل إنسان سيجيء للدنيا كان هناك.',
+    sc2h:'السؤال الكبير',sc2p:'الله سألهم وجهاً لوجه — قُبُلاً — لا حجاب بينه وبينهم.',
+    sc3h:'الميثاق — الوعد الأزلي',sc3p:'أجابت كل روح بـ "بلى" — نعم أنتَ ربنا. وأشهدنا على أنفسنا. لن نقول يوم القيامة إننا لم نعلم.',
+    sc4h:'الحكمة — لئلا يكون للناس حجة',sc4p:'الله أخذ الميثاق حجةً على الخلق — لا يقول أحد يوم القيامة إنه لم يعلم.',
+    qfl:'﴿ الآية الكريمة — الأعراف : ١٧٢ ﴾',
+    qft:'وَإِذْ أَخَذَ رَبُّكَ مِن بَنِي آدَمَ مِن ظُهُورِهِمْ ذُرِّيَّتَهُمْ وَأَشْهَدَهُمْ عَلَىٰ أَنفُسِهِمْ أَلَسْتُ بِرَبِّكُمْ ۖ قَالُوا <span class="bala">بَلَىٰ ۛ شَهِدْنَا</span> أَن تَقُولُوا يَوْمَ الْقِيَامَةِ إِنَّا كُنَّا عَنْ هَٰذَا غَافِلِينَ',
+    qfr:'[الأعراف: ١٧٢]',
+    rl:'📍 عرفة — نعمان — هنا والآن',
+    rs:'الوقوف بعرفات <span class="hl">ليس شعيرة فقط</span><br>هو تجديد للعهد الذي قطعتَه روحُك<br>قبل أن تُولد',
+    rsub:'أنتَ ربِّي، وأنا عبدُك، أشهدُ على نفسي',
+    v1label:'▶ شرح الحديث',v1cap:'شرح حديث الميثاق — أخذ الله الميثاق من ظهر آدم بنعمان يعني عرفة',
+    showAr:true,
+  },
+  en:{
+    dir:'ltr',siteName:'Arafah Exhibition<span>Covenant & Pledge</span>',backBtn:'🌐 Language',
+    s1badge:'EXHIBITION',s1title:'The Four Banners',s1sub:'Swipe to experience the full journey ›',
+    s2badge:'THE STORY',s2title:'The Covenant in Full',
+    s3badge:'VIDEO',s3title:'Understanding the Covenant',
+    b1n:'Banner 1 · The Hook',b1t:'Why did the Prophet ﷺ say: "Hajj is Arafah"?',
+    b1b:'Did you know you stood in this very place — where you are now — thousands of years before you were born?',
+    b1f:'Continue walking to discover the story and the secret ▼',
+    b2n:'Banner 2 · The Proof',b2t:'The Covenant at Arafah',
+    b2s1:'① Before Creation',b2b1:'God brought forth all descendants of Adam from his loins — in this very place',
+    b2s2:'② He asked them all',b2b2:'Every soul answered: "Yes, we bear witness"',
+    b2hq:'"God took the covenant from the back of Adam at <span class="key">Na\'man — meaning Arafah</span>" — Ahmad',
+    b3n:'Banner 3 · The Connection',b3t:'And the Quran confirmed it..',
+    b3b:'Imagine.. your soul answered in this exact place. And today God brought you back to the same land to renew that covenant.',
+    b4n:'Banner 4 · The Action',b4t:'Renew Your Covenant Now',
+    b4sub:'You are my Lord, and I am Your servant',
+    b4dua:'There is no god but God, alone, with no partner.<br>His is the dominion and His is the praise,<br>and He has power over all things.',
+    hfl:'📖 The Prophet ﷺ said',
+    hft:'"God took the covenant from the back of Adam at <span class="key">Na\'man — meaning Arafah —</span> and brought forth from his loins all the descendants He created, spreading them before Him like tiny ants, then spoke to them face to face."',
+    hfs:'Narrated by Ahmad & Al-Nasa\'i — from Ibn Abbas (RA)',
+    sc1h:'Before Creation — At Arafah',sc1p:'God brought forth all the descendants of Adam at Na\'man — Arafah, the very ground beneath your feet. Every human who would ever live was gathered there.',
+    sc2h:'The Great Question',sc2p:'God spoke to them all face to face — directly, with no veil — asking each soul the question that defines all existence.',
+    sc3h:'The Covenant — The Eternal Pledge',sc3p:'Every soul answered "Yes" — affirming God as their Lord, bearing witness against themselves, so no one could claim ignorance on the Day of Judgement.',
+    sc4h:'The Wisdom — No Excuse Remains',sc4p:'God took this covenant as proof against all humanity. No one will say on Judgement Day "I did not know" — every soul has already borne witness.',
+    qfl:'﴿ The Noble Verse — Al-A\'raf: 172 ﴾',
+    qft:'And when your Lord took from the children of Adam — from their loins — their descendants, and made them bear witness over themselves: "Am I not your Lord?" They said: <span class="bala">Yes, we bear witness</span> — lest you say on the Day of Resurrection: we were unaware of this.',
+    qfr:'[Al-A\'raf: 172]',
+    rl:'📍 Arafah — Na\'man — Here and Now',
+    rs:'Standing in Arafah is <span class="hl">not just a ritual —</span><br>it is a renewal of the pledge<br>your soul made before you were born',
+    rsub:'You are my Lord, and I am Your servant — I bear witness over myself',
+    v2label:'▶ Exhibition Video',v2cap:'The eternal covenant — before you were born, your soul answered in this very place',
+    vph:'Video coming soon — paste a YouTube link to preview',
+    loadVidBtn:'▶ Load Video',
+    showAr:false,
+  },
+  ur:{
+    dir:'rtl',siteName:'عرفات نمائش<span>عہد و میثاق</span>',backBtn:'🌐 زبان',
+    s1badge:'نمائش',s1title:'چار بینرز',s1sub:'مکمل تجربے کے لیے سوائپ کریں ›',
+    s2badge:'شرح',s2title:'میثاق کی مکمل کہانی',
+    s3badge:'ویڈیو',s3title:'میثاق کی وضاحت',
+    b1n:'بینر ۱ · آغاز',b1t:'نبی ﷺ نے کیوں فرمایا: "حج عرفہ ہے"؟',
+    b1b:'کیا آپ جانتے ہیں کہ آپ اس جگہ کھڑے تھے — جہاں آپ ابھی ہیں — اس دنیا میں پیدا ہونے سے ہزاروں سال پہلے؟',
+    b1f:'کہانی اور راز جاننے کے لیے آگے بڑھیں ▼',
+    b2n:'بینر ۲ · ثبوت',b2t:'عرفہ میں میثاق',
+    b2s1:'① خلق سے پہلے',b2b1:'اللہ نے آدم کی تمام اولاد کو ان کی پشت سے اسی جگہ نکالا',
+    b2s2:'② سب سے پوچھا',b2b2:'ہر روح نے جواب دیا : "بَلَىٰ شَهِدْنَا"',
+    b2hq:'"اللہ نے آدم کی پشت سے <span class="key">نعمان — یعنی عرفہ —</span> میں میثاق لیا" — احمد',
+    b3n:'بینر ۳ · تعلق',b3t:'اور قرآن نے تصدیق کی..',
+    b3b:'تصور کریں.. آپ کی روح نے اسی جگہ "بلیٰ" کہا تھا۔ آج اللہ نے آپ کو اسی زمین پر واپس بھیجا ہے کہ اس عہد کی تجدید کریں۔',
+    b4n:'بینر ۴ · عمل',b4t:'ابھی عہد کی تجدید کریں',
+    b4sub:'آپ میرے رب ہیں، اور میں آپ کا بندہ ہوں',
+    b4dua:'لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ،<br>لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ،<br>وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+    hfl:'📖 رسول اللہ ﷺ نے فرمایا',
+    hft:'"اللہ نے آدم کی پشت سے <span class="key">نعمان — یعنی عرفہ —</span> میں میثاق لیا اور ان کی صلب سے تمام اولاد نکالی جو اس نے پیدا کی، انہیں ذرّوں کی طرح اپنے سامنے پھیلایا، پھر ان سے آمنے سامنے گفتگو کی"',
+    hfs:'روایت احمد و نسائی — ابن عباس رضی اللہ عنہ سے',
+    sc1h:'خلق سے پہلے — عرفہ میں',sc1p:'اللہ نے نعمان — عرفہ — میں آدم کی تمام اولاد کو ان کی پشت سے نکالا۔ ہر وہ انسان جو دنیا میں آنے والا تھا وہاں موجود تھا۔',
+    sc2h:'عظیم سوال',sc2p:'اللہ نے ان سب سے آمنے سامنے بات کی — بغیر کسی پردے کے — ہر روح سے براہ راست سوال کیا۔',
+    sc3h:'میثاق — ازلی عہد',sc3p:'ہر روح نے "بلیٰ" کہا — ہاں آپ ہمارے رب ہیں۔ ہم نے خود پر گواہی دی۔ قیامت کے دن کوئی نہیں کہہ سکے گا کہ ہمیں معلوم نہ تھا۔',
+    sc4h:'حکمت — کوئی عذر باقی نہیں',sc4p:'اللہ نے یہ میثاق تمام مخلوق پر حجت کے طور پر لیا — قیامت کے دن کوئی نہیں کہے گا کہ میں نہیں جانتا تھا۔',
+    qfl:'﴿ قرآنی آیت — الاعراف : ۱۷۲ ﴾',
+    qft:'اور جب آپ کے رب نے بنی آدم کی پشتوں سے ان کی اولاد نکالی اور انہیں خود ان پر گواہ بنایا: "کیا میں تمہارا رب نہیں ہوں؟" انہوں نے کہا: <span class="bala">کیوں نہیں، ہم گواہی دیتے ہیں</span>',
+    qfr:'[الاعراف: ۱۷۲]',
+    rl:'📍 عرفہ — نعمان — یہاں اور ابھی',
+    rs:'عرفہ میں کھڑا ہونا <span class="hl">محض ایک رسم نہیں —</span><br>یہ اس عہد کی تجدید ہے<br>جو آپ کی روح نے پیدائش سے پہلے کیا تھا',
+    rsub:'آپ میرے رب ہیں، میں آپ کا بندہ ہوں، میں خود پر گواہی دیتا ہوں',
+    v2label:'▶ نمائش ویڈیو',v2cap:'ازلی میثاق — پیدائش سے پہلے آپ کی روح نے اسی جگہ جواب دیا',
+    vph:'ویڈیو جلد آئے گی — پیش نظارے کے لیے YouTube لنک پیسٹ کریں',
+    loadVidBtn:'▶ ویڈیو لوڈ کریں',
+    showAr:false,
+  },
+};
+
+let lang='ar';
+
+function setLang(l){
+  lang=l;
+  const url=new URL(window.location);
+  url.searchParams.set('lang',l);
+  window.history.replaceState({},'',url);
+  applyLang(l);
+  document.getElementById('langScreen').style.display='none';
+  document.getElementById('mainScreen').style.display='block';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function backToLang(){
+  document.getElementById('mainScreen').style.display='none';
+  document.getElementById('langScreen').style.display='flex';
+}
+
+function applyLang(l){
+  const t=C[l];
+  document.documentElement.setAttribute('dir',t.dir);
+
+  // topbar
+  document.getElementById('siteName').innerHTML=t.siteName;
+  document.getElementById('backBtn').textContent=t.backBtn;
+
+  // sections
+  ['s1badge','s1title','s1sub','s2badge','s2title','s3badge','s3title'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.textContent=t[id];
+  });
+
+  // banners text
+  ['b1n','b1t','b1b','b1f','b2n','b2t','b2s1','b2b1','b2s2','b2b2',
+   'b3n','b3t','b3b','b4n','b4t','b4sub'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.textContent=t[id];
+  });
+  ['b2hq','b4dua'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.innerHTML=t[id];
+  });
+
+  // story
+  ['hfl','hfs','sc1h','sc1p','sc2h','sc2p','sc3h','sc3p','sc4h','sc4p','qfl','qfr','rl','rsub'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.textContent=t[id];
+  });
+  ['hft','qft','rs'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.innerHTML=t[id];
+  });
+
+  // videos
+  const arVid=document.getElementById('arVideoBlock');
+  const phVid=document.getElementById('placeholderVideoBlock');
+  if(t.showAr){
+    arVid.style.display='block';
+    phVid.style.display='none';
+    document.getElementById('v1label').textContent=t.v1label;
+    document.getElementById('v1cap').textContent=t.v1cap;
+  } else {
+    arVid.style.display='none';
+    phVid.style.display='block';
+    document.getElementById('v2label').textContent=t.v2label;
+    document.getElementById('v2cap').textContent=t.v2cap;
+    document.getElementById('vph').textContent=t.vph;
+    document.getElementById('loadVidBtn').textContent=t.loadVidBtn;
+  }
+
+  // LTR adjustments for English
+  document.querySelectorAll('.bc').forEach(el=>{
+    el.style.direction=t.dir;
+  });
+}
+
+function loadPlaceholderVideo(){
+  const url=document.getElementById('ytLinkInput').value.trim();
+  if(!url) return;
+  const m=url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([^&?\s]{11})/);
+  if(!m){alert('Invalid YouTube link');return;}
+  const vid=m[1];
+  const ph=document.getElementById('vidPlaceholder');
+  ph.innerHTML=`<iframe src="https://www.youtube.com/embed/${vid}?rel=0" style="width:100%;height:200px;border:none" allowfullscreen></iframe>`;
+  ph.style.height='auto';
+  ph.style.background='none';
+  ph.style.border='none';
+  ph.style.borderRadius='0';
+}
+
+// ── Auto-detect lang from URL ──
+window.addEventListener('DOMContentLoaded',()=>{
+  const p=new URLSearchParams(window.location.search).get('lang');
+  if(p && C[p]) setLang(p);
+});
+</script>
+</body>
+</html>
